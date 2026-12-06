@@ -1,23 +1,23 @@
 # 待辦（不在購物清單裡的）
 
-## 角色插畫：6 套「穿外套」版本用錯角色（剩 r、s 兩張）
+## 角色插畫 r、s 與雪靴單品圖：已排自動補圖，不用人管
 
-**狀態**：2026-12-07 已補完 n、o、p、q 四張，**r（MA-1）、s（格紋法蘭絨）卡在 agy 圖片生成配額**
-（HTTP 429 RESOURCE_EXHAUSTED，訊息說約 167 小時後重置 → **2026-12-14 之後再跑**）。
-三個模型層級 high／medium／low 共用同一個圖片生成後端配額，換層級沒用。
+**狀態**：2026-12-07 補完 n、o、p、q 四張。r（MA-1）、s（格紋法蘭絨）與
+`photos/items-gen/sh-sorel-caribou.jpg` 卡在 agy 圖片生成配額
+（HTTP 429 RESOURCE_EXHAUSTED，約 167 小時後重置 → **2026-12-14**）。
+high／medium／low 三個模型層級共用同一個圖片生成後端配額，換層級沒用。
 
-**做法**：用 `photos/outfits/n-off.jpg` 當 reference，腳本 `tools/retry.sh`
-（只做 r、s 跟雪靴三張，生完會直接蓋掉專案裡的檔案）。
+**已排程**：`tools/autogen.sh` 由 launchd `com.tunglinli.outfit-regen`
+每天 11:13 跑一次，2026-12-14 之前直接 exit（不然每敲一次白燒約 20K 訂閱額度）。
+配額一回來就補圖、接上 `shopping.json` 的雪靴縮圖、`data-v` 加一、commit、push，
+並跳 macOS 通知。三張都生完會自己 `launchctl bootout` 並刪掉 plist。
+完成紀錄放在 `tools/.generated/`（已 gitignore），日誌在 `~/Library/Logs/outfit-regen.log`。
+
+想手動停掉：`launchctl bootout gui/$(id -u)/com.tunglinli.outfit-regen`
 
 🔴 **不要同時跑兩個生圖工作**。2026-12-07 踩到：`gen_ref.sh` 找不到自己 conversation
-資料夾裡的圖時，會退而求其次抓 brain 底下「比本輪開始時間新」的任何一張圖——
-兩個工作並行時會互相偷圖（那次 s 拿到了另一個工作的 Clarks 沙漠靴）。一次只跑一個。
-
-## 雪靴單品圖還沒生成
-
-`photos/items-gen/sh-sorel-caribou.jpg` 還沒有，同樣卡在上面那個配額。
-待買清單裡 Sorel 那列目前沒有縮圖，其餘四件十二月單品（Batoner 針織外套、
-Still By Hand 錐形褲、Baracuta G9、Clarks 沙漠靴）都已經有了。
+資料夾裡的圖時，原本會退而抓 brain 底下任何一張比本輪新的圖，兩個工作並行就互相偷圖
+（那次 s 拿到了另一個工作的 Clarks 沙漠靴）。那段退路已經移除，但一次仍只跑一個。
 
 ## About Companions 法蘭絨單品圖是上色的不是生成的
 

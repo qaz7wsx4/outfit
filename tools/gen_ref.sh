@@ -41,7 +41,7 @@ pick() { # 從候選清單挑出第一個不是參考圖的
 IMG=""
 [ "$CID" != "-" ] && [ -d "$BRAIN/$CID" ] && IMG="$(find "$BRAIN/$CID" -maxdepth 2 -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.webp' \) -exec ls -t {} + 2>/dev/null | pick)"
 [ -z "$IMG" ] && IMG="$(find "$WORK" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.webp' \) -exec ls -t {} + 2>/dev/null | pick)"
-[ -z "$IMG" ] && IMG="$(find "$BRAIN" -type f -newer "$MARK" \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.webp' \) -exec ls -t {} + 2>/dev/null | pick)"
+# 🔴 不再做「brain 底下任何一張比本輪新的圖」這種退路：兩個生圖工作並行時會互相偷圖（2026-12-07 踩過）
 [ -z "$IMG" ] && { echo "FAIL=no image found (看 $WORK/out.json 與 $WORK/err.log)"; exit 4; }
 EXT="${IMG##*.}"
 if [ -d "$OUT" ] || [[ "$OUT" == */ ]]; then mkdir -p "$OUT"; DEST="${OUT%/}/$(basename "$IMG")"
