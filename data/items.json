@@ -614,5 +614,42 @@
       "case": "#2a2a2e",
       "accent": "#6fbf73"
     }
+  },
+  {
+    "id": "knit-batoner",
+    "category": "外套",
+    "name": "黑色粗織羊毛拉鍊針織外套",
+    "brand": "Batoner",
+    "model": "Signature Solid Wool Driver's Knit Jacket",
+    "color": "黑",
+    "size": "2",
+    "price": null,
+    "bought": "2026-12",
+    "use": "約會",
+    "note": "100% 羊毛日本製，粗織、立領、全開拉鍊。版型是 driver's knit，肩線本來就外落，不是穿大。定位是中層不是外層：冷天單穿夠，更冷就塞進大衣裡。拉鍊只拉到鎖骨下方、裡面露白色，不要拉到頂。洗完平攤陰乾，絕對不要吊衣架（濕羊毛自重會把衣長拉長）。下雨不要穿，吸水重一倍又難乾。",
+    "photo": "photos/items-gen/knit-batoner-black.jpg",
+    "shape": "shirt",
+    "colors": {
+      "main": "#17171b"
+    }
+  },
+  {
+    "id": "p-sbh-black",
+    "category": "長褲",
+    "name": "墨黑羊毛馬海毛錐形褲",
+    "brand": "Still By Hand",
+    "model": "PT01263",
+    "color": "墨黑",
+    "size": "44",
+    "price": null,
+    "bought": "2026-12",
+    "use": "約會",
+    "note": "目前衣櫃裡最好的一條褲子。馬海毛混紡有光澤、垂墜好，錐形。跟黑針織配成全黑時不會糊掉，因為一個啞光一個亮面——質感差異在做顏色的事，這種組合你站鏡子前自己就能判斷。上班、約會都能穿。",
+    "photo": "photos/items-gen/p-sbh-black.jpg",
+    "shape": "pants",
+    "colors": {
+      "main": "#1b1a1f",
+      "fit": "tapered"
+    }
   }
 ]
