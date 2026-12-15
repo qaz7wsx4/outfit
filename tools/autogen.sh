@@ -16,7 +16,7 @@ say () { echo "[$(date '+%Y-%m-%d %H:%M')] $*" >> "$LOG"; }
 ALL="t u v w r s sorel"
 
 REF="$R/photos/outfits/n-off.jpg"
-BASE="看 ref.jpg。畫同一個男生、同樣畫風：粗黑線條卡通插畫、純白背景、全身正面站姿、表情平靜、頭身比正常偏高瘦、頭髮往上抓的短油頭兩側漸層推高。正方形構圖。左手腕黑色運動手錶。畫面中不要出現任何文字、印章、落款或英文字母。No extra English words on tools, signs, props, or background。把衣服換成："
+BASE="看 ref.jpg。畫同一個男生、同樣畫風：粗黑線條卡通插畫、純白背景、全身正面站姿、表情平靜、頭身比例、臉型、肩寬、人在畫面中的位置和大小都跟 ref.jpg 一模一樣（大頭、全身約四個頭高，不要畫成寫實比例）、頭髮往上抓的短油頭兩側漸層推高。正方形構圖。左手腕黑色運動手錶。畫面中不要出現任何文字、印章、落款或英文字母。No extra English words on tools, signs, props, or background。把衣服換成："
 SHOE="看 ref.jpg。畫同樣風格的鞋子平面插畫：單隻鞋的正側面、鞋頭朝左、純白背景、細黑線條勾邊、平塗色塊、沒有人、沒有陰影。畫面中不要出現任何文字、印章、落款或英文字母。No extra English words on tools, signs, props, or background。要畫的鞋子："
 TMP="$(mktemp -d)"; CHANGED=0
 
